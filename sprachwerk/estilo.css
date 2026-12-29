@@ -148,6 +148,11 @@ summary.lk{cursor:pointer;display:flex;align-items:center}
 .abajo.bien .red,.abajo.mal .red,.abajo.bien .pil,.abajo.mal .pil{background:var(--c2)}.abajo .red[data-e=suena]{background:var(--g)!important}
 .veredicto{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:12px}.veredicto .umo{width:100%;overflow:visible;margin-top:-6px}.veredicto .pila{gap:3px}.veredicto p{color:#c9c8c2;font-size:16px;line-height:1.4}.veredicto .sol{color:var(--t);font-size:19px;font-weight:600}
 
+/* ---- progresión ---- */
+.nodo>span:last-child>span{flex:1;overflow-wrap:anywhere}.nodo small{white-space:nowrap}
+.cer{color:#8b8a86}.cer .chapa{background:var(--c2);color:#75747a}.nodo.cer{background:none;box-shadow:inset 0 0 0 1px var(--l)}.nodo.cer:active,.pz.cer:active{transform:none}
+.seg{height:4px;border-radius:3px;background:var(--c2);overflow:hidden}
+.nuevas.gran button{padding:18px 16px 18px 14px}.nuevas.gran b{font-size:24px;letter-spacing:-.02em}.nuevas.gran small{font-size:17px}.nuevas em{display:block;font-style:normal;font-size:15px;line-height:1.4;color:#c9c8c2;margin-top:6px}
 /* ---- entrenadores, fichas y repaso final ---- */
 .cen{display:grid;place-items:center}.reloj{width:min(52vw,210px)}
 .tuya{color:#c9c8c2}.tuya s{color:var(--r);text-decoration-thickness:1.5px}

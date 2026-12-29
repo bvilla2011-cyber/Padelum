@@ -90,18 +90,23 @@ const plural=(w,esc)=>{const a=w.pl,n=w.nom,b={fin:a,key:w.key,why:a==='die '+n?
 
 /* ---------- sesiones ---------- */
 Object.assign(TIPOS,{verbs:['Verbos','Conjugar en presente'],past:['Pasado','haben o sein, y el participio'],numbers:['Números','Oírlos y escribirlos'],clock:['La hora','Del reloj al alemán'],articles:['Artículos','der, die, das, con pistas'],plurals:['Plurales','Cada palabra con el suyo']});
+// Un verbo entra cuando ya has visto alguna de sus formas en una lección
+const verbVistos=()=>{const s=new Set(vistas().flatMap(ensena));return VERBOS.filter(v=>v.inf==='sein'?s.has('bin'):v.inf==='haben'?s.has('habe'):s.has(v.inf.toLowerCase()))};
+// Cuándo se abre cada entrenador
+const ABRE={verbs:[()=>ultimo(1),'hacia el final de la unidad 2'],past:[()=>ultimo(15),'hacia el final de la unidad 16'],numbers:[()=>ultimo(2),'hacia el final de la unidad 3'],clock:[()=>ultimo(7),'hacia el final de la unidad 8'],articles:[()=>NOMS.filter(visto).length>=6,'cuando conozcas 6 sustantivos'],plurals:[()=>ultimo(4)&&CONPL.filter(visto).length>=6,'hacia el final de la unidad 5']};
+const cerradoE=k=>ABRE[k]&&!ABRE[k][0]();
 const ENTRENA=['verbs','past','numbers','clock','articles','plurals'];
 const Er=(w,x)=>({...E.art(w),why:pista(w),...x});
 Object.assign(ENT,{
- verbs:n=>{const s=S.dias&&Object.keys(S.hecho).length>20?VERBOS:VERBOS.slice(0,34),l=mez(s),bas=mez(VERBOS.filter(v=>['sein','haben'].includes(v.inf)));return Array.from({length:n+2},(_,i)=>{const v=i<1?bas[0]:l[i%l.length];return verbo(v,azar(0,5),i%3===2)})},
- past:n=>{const l=mez(VERBOS.filter(v=>v.p&&!['sein','haben','heißen','wissen'].includes(v.inf)));return Array.from({length:n+2},(_,i)=>pasado(l[i%l.length],i%4===3))},
+ verbs:n=>{const l=mez(verbVistos()),bas=mez(l.filter(v=>['sein','haben'].includes(v.inf)));return Array.from({length:n+2},(_,i)=>{const v=i<1&&bas[0]||l[i%l.length];return verbo(v,azar(0,5),i%3===2)})},
+ past:n=>{const l=mez(verbVistos().filter(v=>v.p&&!['sein','haben','heißen','wissen'].includes(v.inf)));return Array.from({length:n+2},(_,i)=>pasado(l[i%l.length],i%4===3))},
  numbers:n=>{const g=mez([0,1,2,3]);return Array.from({length:n+2},(_,i)=>i%5===4?precio():numero(i<4?g[i]:i))},
  clock:n=>Array.from({length:n+2},(_,i)=>laHora(i)),
- articles:n=>saca(NOMS,n+4).map(w=>Er(w)),
- plurals:n=>saca(CONPL,n+2).map((w,i)=>plural(w,i%4===3)),
- palabra:(n,k)=>{const w=POR[k],s=FRA.filter(f=>contiene(f.de[0],w)).slice(0,2);return[E.oirS(w),E.es(w),...(w.art&&!PLURAL.has(w.de)?[Er(w)]:[]),...(w.pl?[plural(w)]:[]),E.escW(w),E.dictW(w),...s.map(E.tejeDe),E.habla({de:w.de,es:w.es,key:w.key})]},
+ articles:n=>saca(NOMS.filter(visto),n+4).map(w=>Er(w)),
+ plurals:n=>saca(CONPL.filter(visto),n+2).map((w,i)=>plural(w,i%4===3)),
+ palabra:(n,k)=>{const w=POR[k],s=frases().filter(f=>contiene(f.de[0],w)).slice(0,2);return[E.oirS(w),E.es(w),...(w.art&&!PLURAL.has(w.de)?[Er(w)]:[]),...(w.pl&&ultimo(4)?[plural(w)]:[]),E.escW(w),E.dictW(w),...s.map(E.tejeDe),E.habla({de:w.de,es:w.es,key:w.key})]},
  fallos:n=>misFallos().slice(0,n+2).map((k,i)=>{const x=POR[k];return x.f?E.hueco(x):Array.isArray(x.de)?[E.tejeDe,E.dict][i%2](x):[E.es,E.escW,E.oirS][i%3](x)})
 });
 // ¿aparece la palabra en la frase? Mira la raíz del nombre, su plural o el verbo conjugado
 function contiene(f,w){const t=norm(f).split(' ').map(x=>x.toLowerCase()),v=VERBOS.find(x=>x.inf===w.de),c=v?v.f.map(x=>x.split(' ')[0]):[w.nom||w.de,w.pl?.slice(4)].filter(Boolean);return c.some(x=>x.includes(' ')?min(f).includes(min(x)):t.includes(x.toLowerCase()))}
-const misFallos=()=>Object.keys(S.rep).filter(k=>POR[k]&&S.rep[k][3]>0&&S.rep[k][0]<4).sort((a,b)=>S.rep[b][3]-S.rep[a][3]||S.rep[a][0]-S.rep[b][0]);
+const misFallos=()=>Object.keys(S.rep).filter(k=>visto(POR[k])&&S.rep[k][3]>0&&S.rep[k][0]<4).sort((a,b)=>S.rep[b][3]-S.rep[a][3]||S.rep[a][0]-S.rep[b][0]);

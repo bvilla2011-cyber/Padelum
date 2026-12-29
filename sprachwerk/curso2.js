@@ -49,7 +49,7 @@ Das Auto steht vor ___ Haus.=dem,das,den=El coche está delante de la casa.=das 
 Wir sind ___ Park.=im,in,in den=Estamos en el parque.=in + dem = im.
 Das Buch liegt auf ___ Tisch.=dem,der,den=El libro está encima de la mesa.=der Tisch en dativo: dem.
 Er ist in ___ Schule.=der,die,dem=Él está en la escuela.=die Schule en dativo: der.
-Sie wartet ___ Bahnhof.=am,an,an den=Ella espera en la estación.=an + dem = am.
+Sie ist ___ Bahnhof.=am,an,an den=Ella está en la estación.=an + dem = am.
 ___ Sie geradeaus!=Gehen,Geht,Gehst=¡Vaya todo recto!=Imperativo de usted: infinitivo + Sie.
 Die Katze ist unter ___ Stuhl.=einem,einen,ein=El gato está debajo de una silla.=der Stuhl en dativo: einem.`,
 lt:'Perdida en Hamburgo',
@@ -177,7 +177,7 @@ g:['Los verbos modales van en segunda posición y mandan el otro verbo al final,
 'Las profesiones van sin artículo: *Ich bin Lehrer*. El femenino suele añadir *-in*: *Lehrerin, Ärztin, Köchin*.',
 '*Ich muss nicht* significa «no hace falta que», no «no debo».'],
 d:`Ich ___ heute arbeiten.=muss,müsse,musst=Hoy tengo que trabajar.=ich muss, sin terminación.
-Er ___ gut kochen.=kann,kannt,können=Él sabe cocinar bien.=er kann, igual que ich.
+Er ___ gut schreiben.=kann,kannt,können=Él sabe escribir bien.=er kann, igual que ich.
 Wir müssen einen Brief ___.=schreiben,schreibt,geschrieben=Tenemos que escribir una carta.=El segundo verbo va al final en infinitivo.
 Du ___ Deutsch lernen.=willst,will,wollt=Quieres aprender alemán.=Con du: willst.
 Er ist ___.=Lehrer,Lehrers,Lehrerin=Él es profesor.=Las profesiones van sin artículo.
@@ -385,7 +385,7 @@ ___ regnet heute.=Es,Er,Das=Hoy llueve.=El tiempo se dice con es.
 Er ___ ein Buch.=liest,lest,lesen=Él lee un libro.=lesen cambia a ie con du y er.
 Am ___ tanze ich.=liebsten,lieber,gern=Lo que más me gusta es bailar.=am liebsten es el grado máximo.
 ___ du heute Anna?=Triffst,Treffst,Trifft=¿Quedas hoy con Anna?=treffen cambia a i con du y er.
-Mein Geburtstag ist ___ Mai.=im,am,um=Mi cumpleaños es en mayo.=Con meses, im.`,
+Der Kurs beginnt ___ Mai.=im,am,um=El curso empieza en mayo.=Con meses, im.`,
 lt:'Plan con lluvia',
 l:`Jan:Was machen wir heute?=¿Qué hacemos hoy?
 Lea:Gehen wir wandern?=¿Vamos de senderismo?

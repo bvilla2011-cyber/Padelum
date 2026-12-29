@@ -53,7 +53,7 @@ Du ___ müde.=bist,bin,sind=Estás cansado.=Con du, sein es bist.
 Wie ___ du?=heißt,heiße,heißen=¿Cómo te llamas?=Con du, heißen es heißt.
 Ich ___ Lukas.=heiße,heißt,heißen=Me llamo Lukas.=Con ich, el verbo acaba en -e.
 Wie heißen ___?=Sie,du,ich=¿Cómo se llama usted?=heißen va con Sie. Con du sería heißt.
-Wir ___ hier.=sind,seid,bin=Estamos aquí.=Con wir, sein es sind.
+Wir ___ müde.=sind,seid,bin=Estamos cansados.=Con wir, sein es sind.
 Das ___ Frau Weber.=ist,bist,sind=Esta es la señora Weber.=Das va en tercera persona: ist.
 Ihr ___ müde.=seid,sind,ist=Estáis cansados.=Con ihr, sein es seid.`,
 lt:'Primer día',
@@ -63,10 +63,10 @@ Anna:Ich bin Anna. Wie geht es dir?=Soy Anna. ¿Cómo estás?
 Lukas:Gut, danke. Und dir?=Bien, gracias. ¿Y tú?
 Anna:Nicht so gut. Ich bin müde.=No muy bien. Estoy cansada.
 Lukas:Oh! Wer ist das?=¡Vaya! ¿Quién es ese?
-Anna:Das ist Herr Braun, der Lehrer.=Es el señor Braun, el profesor.`,
+Anna:Das ist Herr Braun.=Es el señor Braun.`,
 q:`¿Cómo está Anna?=Cansada,Muy bien,Contenta
 ¿Qué momento del día es?=La mañana,La tarde,La noche
-¿Quién es el señor Braun?=El profesor,Un alumno,El padre de Anna`});
+¿Quién aparece al final?=El señor Braun,El señor Weber,La señora Weber`});
 
 U({id:'ich',t:'De dónde eres',de:'Woher kommst du?',can:'Decir de dónde vienes, dónde vives y qué idiomas hablas',
 w:`kommen=venir
@@ -125,7 +125,7 @@ Diego:Ich komme aus Spanien, aus Sevilla. Und du?=Vengo de España, de Sevilla. 
 Mia:Ich komme aus Österreich.=Vengo de Austria.
 Diego:Wohnst du hier in Berlin?=¿Vives aquí, en Berlín?
 Mia:Ja, ich arbeite hier. Was machst du?=Sí, trabajo aquí. ¿Qué haces tú?
-Diego:Ich lerne Deutsch. Ich spreche nur ein bisschen.=Aprendo alemán. Solo hablo un poco.
+Diego:Ich lerne Deutsch. Ich spreche ein bisschen.=Aprendo alemán. Hablo un poco.
 Mia:Du sprichst sehr gut!=¡Hablas muy bien!`,
 q:`¿De dónde es Mia?=De Austria,De Alemania,De Suiza
 ¿Qué hace Mia en Berlín?=Trabaja,Estudia,Está de vacaciones
@@ -454,7 +454,7 @@ Gast:Ich nehme die Suppe und einen Salat.=Tomo la sopa y una ensalada.
 Kellner:Und was möchten Sie trinken?=¿Y qué quiere beber?
 Gast:Ein Wasser, bitte.=Un agua, por favor.
 Kellner:Sehr gern!=¡Con mucho gusto!
-Gast:Entschuldigung! Die Rechnung, bitte.=¡Perdone! La cuenta, por favor.
+Gast:Die Rechnung, bitte!=¡La cuenta, por favor!
 Kellner:Das macht vierzehn Euro fünfzig.=Son catorce euros con cincuenta.`,
 q:`¿Qué come el cliente?=Sopa y ensalada,Pescado y sopa,Solo ensalada
 ¿Qué bebe?=Agua,Vino,Cerveza
