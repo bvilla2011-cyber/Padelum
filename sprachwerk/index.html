@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<title>Sprachwerk</title>
+<meta name="claude:search" content="Sprachwerk es una app para aprender alemán desde cero en español, con un curso A1 de 17 unidades. Se crea un perfil, se contesta un cuestionario y sale una rutina de cinco tareas diarias. Incluye ejercicios de vocabulario, oído, habla, escritura y gramática, repaso espaciado, diálogos y conversación con IA. Aspecto oscuro con acentos de color, una fábrica en movimiento y un robot llamado Ümo como guía.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="manifest" href="app.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sprachwerk">
+<meta name="description" content="Alemán desde cero en español: curso A1 con ejercicios, voz y rutinas.">
+<meta name="theme-color" content="#121317">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="app"><p class="carga">Abriendo Sprachwerk…</p></div>
+<div id="son" aria-hidden="true"></div>
+<div id="pide" role="dialog" aria-modal="true" aria-labelledby="pt" hidden><div><h2 id="pt">Enciende la voz</h2><p>Toca el altavoz que ves aquí abajo, a la derecha. El iPhone lo pide cada vez que abres la app.</p><button data-a="movil">Usar la voz del móvil</button><button data-a="sinson">Seguir sin voz</button></div><svg viewBox="0 0 60 70" aria-hidden="true"><path d="M8 4c4 30 16 44 38 54M46 58l-15-1M46 58l-6-14" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script src="curso1.js"></script>
+<script src="curso2.js"></script>
+<script src="dibujos.js"></script>
+<script src="motor.js"></script>
+<script src="vida.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
