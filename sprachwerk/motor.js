@@ -187,8 +187,9 @@ function lecPalabras(u,n){const ws=tercio(u.W,n),ss=u.S.slice(n*3,n*3+3),r=[],m=
     if(ss[gi])r.push(gi?E.tejeDe(ss[gi]):E.tejeEs(ss[gi]))});
   if(ss[2])r.push(E.oirT(ss[2]));r.push(E.escW(saca(ws,1)[0]));if(ss[0])r.push(E.habla(ss[0]));return r}
 const poolW=us=>us.flatMap(u=>{const h0=S.hecho,v=u.i<S.ini;const a=u.W.filter((w,i)=>v||S.rep[w.key]);return a.length>=5?a:u.W.slice(0,8)});
+const ENT={}; // los entrenadores se apuntan aquí desde entrena.js
 function arma(kind,arg){
-  const n=tam(),us=tocadas(),W=()=>poolW(us),Fr=()=>us.flatMap(u=>u.S);
+  const n=tam();if(ENT[kind])return ENT[kind](n,arg);const us=tocadas(),W=()=>poolW(us),Fr=()=>us.flatMap(u=>u.S);
   if(kind==='nodo'){const [uid,nid]=arg.split('-');
     if(uid==='fin'){const l=LECTURAS.find(x=>x.id===nid);if(l)return[E.dlg(l),...l.Q.map(q=>E.preg(q,l.L))];
       const r=[];saca(LECTURAS,1).forEach(l=>r.push(E.dlg(l),...l.Q.slice(0,3).map(q=>E.preg(q,l.L))));
@@ -223,7 +224,7 @@ function creaRutinas(foco,dias){
   const B1={n:'Oído y voz',t:pon(['lesson','listen','speak','dialog'],[...(pref.includes('chat')?['chat']:[]),'review'])};
   const C1={n:'Afianzar',t:pon(['review','grammar'],[...(pref.includes('write')?['write']:[]),'pairs','dialog','write'])};
   const r=[A,B1,C1];r.forEach((x,i)=>{x.id='r'+Date.now()+i;x.dias=ds.filter((d,j)=>j%3===i)});return r}
-const MODELOS=[['Avanzar',['lesson','lesson','review','grammar','speak']],['Oído y voz',['listen','speak','dialog','speak','chat']],['Repaso tranquilo',['review','pairs','dialog','listen','review']],['Gramática a fondo',['lesson','grammar','grammar','write','review']],['Antes de un viaje',['dialog','speak','listen','pairs','chat']]];
+const MODELOS=[['Avanzar',['lesson','lesson','review','grammar','speak']],['Oído y voz',['listen','speak','dialog','speak','chat']],['Repaso tranquilo',['review','pairs','dialog','listen','review']],['Gramática a fondo',['lesson','grammar','grammar','write','review']],['Antes de un viaje',['dialog','speak','listen','numbers','clock']],['Memoria pura',['articles','plurals','verbs','past','review']]];
 function hoyT(){return rutDe(new Date()).flatMap(r=>r.t.map((k,i)=>({k,id:r.id+':'+i,r:r.n,ya:!!S.dias[ymd()]?.t?.[r.id+':'+i]})))}
 
 const LOGROS=[['Primer golpe','Termina tu primera sesión',()=>Object.values(S.dias).some(d=>d.ses)],['Jornada completa','Haz todas las tareas de un día',()=>Object.values(S.dias).some(d=>d.full)],['Tres seguidos','Racha de 3 días',()=>racha()>=3],['Semana redonda','Racha de 7 días',()=>racha()>=7],['Mes de taller','Racha de 30 días',()=>racha()>=30],['Cincuenta piezas','Aprende 50 palabras',()=>sabidas()>=50],['Doscientas piezas','Aprende 200 palabras',()=>sabidas()>=200],['Caja entera','Aprende 400 palabras',()=>sabidas()>=400],['Sin una errata','Termina una sesión sin fallos',()=>Object.values(S.dias).some(d=>d.perf)],['Unidad cerrada','Completa una unidad',()=>CURSO.some(u=>hechoU(u)===7)],['Mitad del camino','Completa 8 unidades',()=>CURSO.filter(u=>hechoU(u)===7).length>=8],['A1 listo','Aprueba el simulacro final',()=>!!S.hecho['fin-examen']]];

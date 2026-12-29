@@ -148,6 +148,12 @@ summary.lk{cursor:pointer;display:flex;align-items:center}
 .abajo.bien .red,.abajo.mal .red,.abajo.bien .pil,.abajo.mal .pil{background:var(--c2)}.abajo .red[data-e=suena]{background:var(--g)!important}
 .veredicto{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:12px}.veredicto .umo{width:100%;overflow:visible;margin-top:-6px}.veredicto .pila{gap:3px}.veredicto p{color:#c9c8c2;font-size:16px;line-height:1.4}.veredicto .sol{color:var(--t);font-size:19px;font-weight:600}
 
+/* ---- entrenadores, fichas y repaso final ---- */
+.cen{display:grid;place-items:center}.reloj{width:min(52vw,210px)}
+.tuya{color:#c9c8c2}.tuya s{color:var(--r);text-decoration-thickness:1.5px}
+.lista>div>.g b{display:block}.lista button.g{min-height:44px}
+.repa{width:100%;max-width:420px;text-align:left;margin-top:18px}.repa .lista>*{min-height:60px}
+.oirf>.bt{width:auto;padding:12px 18px}
 /* ---- portada, final, charla ---- */
 .port{min-height:100%;display:grid;grid-template-rows:minmax(330px,1fr) auto;gap:22px;padding-bottom:calc(20px + var(--sb))}.port .fabrica{height:100%}.port .fabrica .rob{height:min(62%,400px);bottom:4%}.port .pila{padding:0 var(--sr) 0 var(--sl);max-width:460px;width:100%;margin:auto}.port h1{font-size:38px}.port .bt{margin-top:8px}.conson .port{padding-bottom:calc(58px + var(--sb))}
 .fin{min-height:100%;display:grid;align-content:center;justify-items:center;gap:14px;text-align:center;padding:calc(24px + var(--st)) var(--sr) calc(20px + var(--sb)) var(--sl);background:radial-gradient(80% 46% at 50% 30%,var(--w2),var(--f))}.conson .fin{padding-bottom:calc(60px + var(--sb))}
